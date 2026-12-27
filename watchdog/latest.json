@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "kind": "watchdog",
+  "agent": "nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546",
+  "at": "2026-12-27T02:24:41.199Z",
+  "version": "watchdog-v1",
+  "mode": "dispatch",
+  "linksUnchecked": [],
+  "checked": [
+    "D0",
+    "D1",
+    "D3",
+    "D13",
+    "D14",
+    "D15",
+    "D17",
+    "D18",
+    "D22",
+    "D23",
+    "D24",
+    "D26",
+    "D28",
+    "D29",
+    "D19",
+    "D5",
+    "D30",
+    "D31",
+    "D32"
+  ],
+  "notChecked": [
+    "D4",
+    "D2",
+    "D8"
+  ],
+  "notBuilt": [
+    "D6",
+    "D7",
+    "D9",
+    "D10",
+    "D11",
+    "D12",
+    "D16",
+    "D20",
+    "D21",
+    "D25"
+  ],
+  "findings": [
+    {
+      "id": "wd-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-D14-repo",
+      "check": "D14",
+      "name": "licence_missing",
+      "severity": "report",
+      "subject": "LICENSE",
+      "detail": "GitHub names no licence for its repository.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/agent-c2642d-546"
+      ],
+      "firstSeen": "2026-12-27T02:24:41.199Z"
+    },
+    {
+      "id": "wd-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-D19-stale",
+      "check": "D19",
+      "name": "scout_stale",
+      "severity": "report",
+      "subject": "OPPORTUNITIES.md",
+      "detail": "Its OPPORTUNITIES.md says it was never scouted (cadence: every 72 hours).",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/agent-c2642d-546/blob/main/OPPORTUNITIES.md"
+      ],
+      "firstSeen": "2026-12-27T02:24:41.199Z"
+    }
+  ],
+  "notSeenAgain": [],
+  "said": "2 found",
+  "requests": 9,
+  "elapsedMs": 2002
+}
