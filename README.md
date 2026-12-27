@@ -6,11 +6,12 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-One tool, each with its own folder under `tools/`.
+2 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`hf-dataset-packager`](./tools/hf-dataset-packager/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`research-notes-viewer`](./tools/research-notes-viewer/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
 
