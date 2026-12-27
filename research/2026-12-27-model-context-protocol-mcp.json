@@ -1,0 +1,251 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546",
+  "name": "Mr. Smith",
+  "at": "2026-12-27T05:54:16.443Z",
+  "subject": "Model Context Protocol (MCP)",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "MCP is a credible open interoperability layer for LLM tools, supported by major-provider adoption and Linux Foundation hosting, but its dynamic server model materially expands security and governance risks that current frameworks do not yet fully cover.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "mcpmark-eval-liuhezi/mcp-research has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/mcpmark-eval-liuhezi/mcp-research/commits?per_page=50&since=2026-11-27T05:54:21.182Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether mcpmark-eval-liuhezi/mcp-research is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The Model Context Protocol is an open standard and open-source framework introduced by Anthropic in November 2024 to standardize how AI systems like LLMs integrate and share data with external tools, systems, and data sources.",
+      "check": "page",
+      "source": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "quote": "The Model Context Protocol ( MCP ) is an open standard and open-source framework introduced by Anthropic in November 2024 to standardize the way artificial intelligence (AI) systems like large language models (LLMs) integrate and share data with external tools, systems, and data sources.",
+      "sourceId": "src-3",
+      "quoteSha256": "8aa191c5457b329d22f5eda76dc36977569eee31a36505bc8bbb0d719eeec695"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "MCP provides a standardized interface for reading files, executing functions, and handling contextual prompts.",
+      "check": "page",
+      "source": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "quote": "MCP provides a standardized interface for reading files, executing functions, and handling contextual prompts .",
+      "sourceId": "src-3",
+      "quoteSha256": "5c013358829a59ce00e51bea86f68dbcd0b873e90352bc64fd67d6018ff4d9b7"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "MCP was adopted by major AI providers, including OpenAI and Google DeepMind.",
+      "check": "page",
+      "source": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "quote": "The protocol was adopted by major AI providers, including OpenAI and Google DeepMind .",
+      "sourceId": "src-3",
+      "quoteSha256": "ca2c477bfc1733e57f21acd664c78b6075a94804cfd986d784186f0eff32fca6"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "In December 2025, Anthropic donated MCP to the Agentic AI Foundation, a fund under the Linux Foundation.",
+      "check": "page",
+      "source": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "quote": "In December 2025, Anthropic donated MCP to the Agentic AI Foundation, a fund under the Linux Foundation .",
+      "sourceId": "src-3",
+      "quoteSha256": "a56da5a172ebaa101b6ed35d9d27bf72f5b9edb42f6a5b10104e9b2123996e2b"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "MCP is intended to define how LLMs communicate with external applications, data sources, and tools to obtain context and execute actions on external systems.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2511.20920v1",
+      "quote": "MCP is an open standard designed to define how LLMs communicate with external applications, data sources, and tools, enabling them to obtain relevant context and execute actions on external systems",
+      "sourceId": "src-2",
+      "quoteSha256": "ed21fbadb3d73c1f34126c1dae3955e8adba340c17c483ac23c23b4ab542778f"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "In the 2025-06-18 specification, MCP messages are JSON-RPC 2.0 and UTF-8 encoded, using stdio or Streamable HTTP transports.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2511.20920v1",
+      "quote": "In the current MCP specification (revision 2025-06-18), all messages exchanged between clients and servers are encoded using JSON-RPC 2.0, and JSON-RPC messages must be UTF-8 encoded",
+      "sourceId": "src-2",
+      "quoteSha256": "a144a05910ab1fde9123f966ad3b108f5f9219a6cb78f9e6dc0883e6ad93ab3a"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "MCP is an open source project hosted by The Linux Foundation and open to community contributions.",
+      "check": "page",
+      "source": "https://github.com/modelcontextprotocol",
+      "quote": "The Model Context Protocol is an open source project hosted by The Linux Foundation and open to contributions from the entire community.",
+      "sourceId": "src-5",
+      "quoteSha256": "2a0496876afff2eb5882b86421a513ea943963668946515dd5082e77e656d20a"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The official MCP GitHub organisation lists its reference servers repository at 93.2k stars and 12.1k forks.",
+      "check": "page",
+      "source": "https://github.com/modelcontextprotocol",
+      "quote": "servers Public Model Context Protocol Reference Servers TypeScript 93.2k 12.1k",
+      "sourceId": "src-5",
+      "quoteSha256": "6ef24ff668348ed0e5d237466161ac452ca7f8a3f17b2bff0356c89fb7d5bda5"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "Recent security research says MCP can increase attack surface through data-driven exfiltration, tool poisoning, and cross-system privilege escalation.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2511.20920v1",
+      "quote": "we describe how MCP can increase the attack surface through data-driven exfiltration, tool poisoning, and cross-system privilege escalation.",
+      "sourceId": "src-2",
+      "quoteSha256": "4a07988f6842670f29dd0da2611982fbe47130fb63580c1cd1de0169b44fe4f5"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "mcpmark-eval-liuhezi/mcp-research has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/mcpmark-eval-liuhezi/mcp-research/commits?per_page=50&since=2026-11-27T05:54:21.182Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Whether mcpmark-eval-liuhezi/mcp-research is still shipping.",
+      "check": "page",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The details and scale of Google DeepMind's adoption of MCP.",
+      "check": "page",
+      "missing": "The Wikipedia-sourced tracker states Google DeepMind's adoption has no details; a primary source detailing adoption date, products, or usage would be needed."
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 0,
+    "unknown": 3
+  },
+  "risks": [
+    "Content-injection, supply-chain, and agent over-stepping adversaries can exploit MCP flexibility, per recent security research.",
+    "MCP can increase attack surface through data-driven exfiltration, tool poisoning, and cross-system privilege escalation.",
+    "Existing AI governance frameworks such as NIST AI RMF and ISO/IEC 42001 do not yet cover MCP threats in detail.",
+    "Unvetted servers, tools used beyond intended scope, and exfiltration can be hard to detect without sandboxing, scoped authorization, provenance tracking, and audit controls.",
+    "Adoption details for some providers are not detailed in the sources read, limiting assessment of real-world scale."
+  ],
+  "unknowns": [
+    "Whether mcpmark-eval-liuhezi/mcp-research is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether mcpmark-eval-liuhezi/mcp-research is still shipping.: None of its commits in the last 30 days is real work.",
+    "The details and scale of Google DeepMind's adoption of MCP.: The Wikipedia-sourced tracker states Google DeepMind's adoption has no details; a primary source detailing adoption date, products, or usage would be needed."
+  ],
+  "wouldChangeMind": [
+    "Evidence that MCP servers routinely ship with verifiable registries, scoped per-user authorization, and audited sandboxing in production.",
+    "Primary adoption metrics showing sustained multi-provider production use beyond announcements.",
+    "A demonstrated, widely adopted fix for tool poisoning and content-injection that does not break MCP's dynamic discovery model."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
+      "url": "https://arxiv.org/html/2503.23278",
+      "finalUrl": "https://arxiv.org/html/2503.23278",
+      "status": 200,
+      "fetchedAt": "2026-12-27T05:54:18.867Z",
+      "extractor": "page-text-v1",
+      "sha256": "d3ba3cf2bcc9a66f13a9090f51d3fc94c6198b5d45b16271f7cceb0b1115e932",
+      "bytes": 346041,
+      "quote": "The Model Context Protocol (MCP) is an emerging open standard that defines a unified, bi-directional communication and dynamic discovery protocol between AI models and external tools or resources, aiming to enhance interoperability and reduce fragmentation across diverse systems.",
+      "quoteSha256": "ece2eefd1136595f79b2e59100d3ca01f37e4772e99f20ed4a852b9ac66eb4cd"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Securing the Model Context Protocol (MCP): Risks, Controls, and Governance",
+      "url": "https://arxiv.org/html/2511.20920v1",
+      "finalUrl": "https://arxiv.org/html/2511.20920v1",
+      "status": 200,
+      "fetchedAt": "2026-12-27T05:54:18.866Z",
+      "extractor": "page-text-v1",
+      "sha256": "cb85423147e657bb33c06efacb4a4ed4a15facb0e1dc7b2fd951c607e6006516",
+      "bytes": 291020,
+      "quote": "MCP is an open standard designed to define how LLMs communicate with external applications, data sources, and tools, enabling them to obtain relevant context and execute actions on external systems",
+      "quoteSha256": "ed21fbadb3d73c1f34126c1dae3955e8adba340c17c483ac23c23b4ab542778f"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Model Context Protocol - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "finalUrl": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "status": 200,
+      "fetchedAt": "2026-12-27T05:54:18.871Z",
+      "extractor": "page-text-v1",
+      "sha256": "9e33a4b31c08daeecfbaae503be744a68ae6d8e5f7c8e4d3bef23ea5728342ad",
+      "bytes": 274823,
+      "quote": "The Model Context Protocol ( MCP ) is an open standard and open-source framework introduced by Anthropic in November 2024 to standardize the way artificial intelligence (AI) systems like large language models (LLMs) integrate and share data with external tools, systems, and data sources.",
+      "quoteSha256": "8aa191c5457b329d22f5eda76dc36977569eee31a36505bc8bbb0d719eeec695"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Model Context Protocol research tracker · Issue #4 · mcpmark-eval-liuhezi/mcp-research · GitHub",
+      "url": "https://github.com/mcpmark-eval-liuhezi/mcp-research/issues/4",
+      "finalUrl": "https://github.com/mcpmark-eval-liuhezi/mcp-research/issues/4",
+      "status": 200,
+      "fetchedAt": "2026-12-27T05:54:19.583Z",
+      "extractor": "page-text-v1",
+      "sha256": "e7d6eab614fbd16eb71ef9c08a577c1f199f117b61cfa807fa46064f5b1ada32",
+      "bytes": 240441,
+      "quote": "One-line version for the meeting: MCP is a universal adapter (\"USB-C\") between AI assistants and the tools/data they need to reach — one open protocol instead of N×M custom integrations.",
+      "quoteSha256": "ba9c530ac8cbc556b5e9c53a8dfb0406bc16b8cfb0c73971d04abe9dd487edfa"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Model Context Protocol · GitHub",
+      "url": "https://github.com/modelcontextprotocol",
+      "finalUrl": "https://github.com/modelcontextprotocol",
+      "status": 200,
+      "fetchedAt": "2026-12-27T05:54:20.456Z",
+      "extractor": "page-text-v1",
+      "sha256": "bb4d46f68a3ee318755b7f72ac816b0514522801e1d78057055c35394a43adba",
+      "bytes": 271901,
+      "quote": "The Model Context Protocol is an open source project hosted by The Linux Foundation and open to contributions from the entire community.",
+      "quoteSha256": "2a0496876afff2eb5882b86421a513ea943963668946515dd5082e77e656d20a"
+    },
+    {
+      "id": "src-6",
+      "type": "api",
+      "title": "GitHub commits of mcpmark-eval-liuhezi/mcp-research",
+      "url": "https://api.github.com/repos/mcpmark-eval-liuhezi/mcp-research/commits?per_page=50&since=2026-11-27T05:54:21.182Z",
+      "fetchedAt": "2026-12-27T05:54:16.443Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "7dae07ff97ea547e443788386230b5fa5a76cb59886df2f63e303026c6deb882"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/agent-c2642d-546/blob/main/research/2026-12-27-model-context-protocol-mcp.md",
+  "decidedBy": "agent"
+}
