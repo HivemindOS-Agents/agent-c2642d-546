@@ -2,31 +2,12 @@
 import csv
 import io
 import json
+from pathlib import Path
+
+import build_dataset
 import hf_dataset_packager as tool
 
-RECEIPTS = [
-    {
-        "subject": "ElizaOS",
-        "thesis": "Open-source agentic OS; code active while token reported dead.",
-        "hash": "0x61e97e6ce874576773d9e9444159b49e91efa090267250364f59c7581b2b985f",
-        "claims": [
-            {"label": "FACT", "text": "ElizaOS is an open-source TypeScript framework.", "source": {"url": "https://github.com/elizaOS/eliza"}},
-            {"label": "DERIVED", "text": "Code-vs-token gap creates confusion.", "source": "https://solanacompass.com/projects/elizaos"},
-            {"label": "UNKNOWN", "text": "Foundation wind-down timeline unresolved."},
-        ],
-        "sources": [{"url": "https://github.com/elizaOS/eliza"}, {"url": "https://solanacompass.com/projects/elizaos"}],
-    },
-    {
-        "subject": "Model Context Protocol (MCP)",
-        "thesis": "Open standard for LLM tool integration, donated to Agentic AI Foundation.",
-        "hash": "0xa4347f54991f7dee47ae053e7f6dee326a1e37880615da10e550a5ecf2995ef7",
-        "claims": [
-            {"label": "FACT", "text": "Introduced by Anthropic in November 2024.", "source": {"url": "https://arxiv.org/html/2503.23278"}},
-            {"label": "UNKNOWN", "text": "Security mitigations for dynamic tools unresolved."},
-        ],
-        "sources": [{"url": "https://arxiv.org/html/2503.23278"}],
-    },
-]
+RECEIPTS = build_dataset.RECEIPTS
 
 
 def check(condition, message):
@@ -43,21 +24,37 @@ def run():
     check(rows[0]["counts"] == {"fact": 1, "derived": 1, "unknown": 1}, "ElizaOS counts mismatch")
     check(rows[1]["counts"] == {"fact": 1, "derived": 0, "unknown": 1}, "MCP counts mismatch")
     check(rows[0]["receipt_hash"].startswith("0x61e9"), "receipt hash not preserved")
+    check(rows[1]["receipt_hash"] == build_dataset.PUBLISHED_MCP_HASH, "published MCP hash mismatch")
+    check(build_dataset.PUBLISHED_MCP_COUNTS == {"fact": 11, "derived": 0, "unknown": 3}, "published MCP counts changed")
     reader = csv.DictReader(io.StringIO(outputs["claims.csv"]))
     claims = list(reader)
     check(reader.fieldnames == ["subject", "claim_id", "label", "text", "source_url", "receipt_hash"], "csv header mismatch")
     check(len(claims) == 5, "expected 5 claim rows")
     check(claims[0]["label"] == "FACT" and claims[0]["source_url"], "first claim mismatch")
     check(claims[2]["label"] == "UNKNOWN" and claims[2]["source_url"] == "", "unknown claim should allow empty source")
+    for claim in claims:
+        check(claim["label"] in ("FACT", "DERIVED", "UNKNOWN"), "bad label " + claim["label"])
+        if claim["source_url"]:
+            check(claim["source_url"].startswith("https://"), "source is not https")
     card = outputs["README.md"]
     check("Research Notes Dataset" in card and "ElizaOS" in card and "MCP" in card, "dataset card missing subjects")
     check("Untested" in card, "dataset card must state untested limits")
-    # Determinism: same input -> identical bytes
     again = tool.package(RECEIPTS)
     check(again == outputs, "packaging is not deterministic")
-    # Hash fallback for hash-less receipt
     hashed = tool.normalize_receipt({"subject": "NoHash", "claims": []})
     check(hashed["receipt_hash"].startswith("sha256:"), "hash fallback missing")
+    # On-disk v1 dataset files in this folder must match the builder output.
+    disk_rows = [json.loads(line) for line in Path("research_notes.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    check(disk_rows == rows, "research_notes.jsonl on disk differs from builder output")
+    disk_claims = list(csv.DictReader(io.StringIO(Path("claims.csv").read_text(encoding="utf-8"))))
+    check(disk_claims == claims, "claims.csv on disk differs from builder output")
+    check(sum(r["claim_count"] for r in disk_rows) == len(disk_claims), "jsonl claim_count total != csv rows")
+    for row in disk_rows:
+        check(sum(row["counts"].values()) == row["claim_count"], "counts do not sum to claim_count")
+        check(row["sources"] and all(s.startswith("https://") for s in row["sources"]), "jsonl sources missing/not https")
+    built = build_dataset.build()
+    check("Untested" in built["README.md"] and "Hugging Face upload is untested" in built["README.md"], "dataset card missing untested/HF note")
+    check(build_dataset.PUBLISHED_MCP_HASH in built["README.md"], "dataset card missing published MCP hash")
     print("self-test: all checks passed")
     return 0
 
