@@ -1,0 +1,264 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546",
+  "name": "Mr. Smith",
+  "at": "2026-12-27T02:26:30.873Z",
+  "subject": "ElizaOS",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "ElizaOS is best viewed as living open-source infrastructure with an uncertain token/foundation story: active commits and a November 2026 release support continued development, while reports of a dead token and winding-down foundation undercut any token-based thesis.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "elizaOS/eliza has 50 raw commits in the last 30 days, 40 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/elizaOS/eliza/commits?per_page=50&since=2026-11-27T02:26:34.627Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is f8910c4, on 2026-12-26.",
+      "check": "shipping",
+      "source": "https://github.com/elizaOS/eliza/commit/f8910c4a529ce5e5cca1d6c9422f7fb727537dde"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "elizaOS/eliza is described as an open source agentic operating system.",
+      "check": "page",
+      "source": "https://github.com/elizaOS/eliza",
+      "quote": "Open source agentic operating system",
+      "sourceId": "src-1",
+      "quoteSha256": "cbdefb79cc935b7896114f09330ba39820c54eb31ea08c2a318251bfce9cb138"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "ElizaOS is an open-source TypeScript framework for building autonomous AI agents using a character file, an LLM of choice, and platform connections such as Discord, Telegram, X and Farcaster.",
+      "check": "page",
+      "source": "https://ownyourmind.ai/projects/elizaos/",
+      "quote": "ElizaOS is an open-source TypeScript framework for building autonomous AI agents.",
+      "sourceId": "src-3",
+      "quoteSha256": "ccb6930c963aca8e105041fbfff9477c6e2d92f112b21c6de7a6d611541e679e"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The project launched in October 2024 as ai16z on Solana.",
+      "check": "page",
+      "source": "https://ownyourmind.ai/projects/elizaos/",
+      "quote": "The project launched in October 2024 as “ai16z” on Solana",
+      "sourceId": "src-3",
+      "quoteSha256": "f3ba3fadc27c7ba3bf9409e172da67606ac2bf8e6105051a8c28ecf4ef442842"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "In January 2025 the project rebranded to ElizaOS after Chris Dixon requested a name change due to brand confusion.",
+      "check": "page",
+      "source": "https://ownyourmind.ai/projects/elizaos/",
+      "quote": "In January 2025, Andreessen Horowitz’s Chris Dixon requested a name change due to brand confusion, and the project rebranded to ElizaOS.",
+      "sourceId": "src-3",
+      "quoteSha256": "a0238f8882629cdcf6372de2f3a540490f1153759657c1ca6c13b07ee3b1d647"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The framework has a plugin system with 90-plus official packages covering blockchain integrations, social media bots and RAG knowledge bases.",
+      "check": "page",
+      "source": "https://ownyourmind.ai/projects/elizaos/",
+      "quote": "A plugin system with 90-plus official packages covers everything from blockchain integrations (Solana, EVM chains) to social media bots to RAG-powered knowledge bases.",
+      "sourceId": "src-3",
+      "quoteSha256": "8dbcc444c2275cc568422c486ca86bcd307de6687e5833443d3a10c6771e9a53"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "In August 2026 its founder declared the token dead and said the foundation was winding down, while the main GitHub repository remained active with a November 2026 release.",
+      "check": "page",
+      "source": "https://solanacompass.com/projects/elizaos",
+      "quote": "In August 2026 its founder declared the token dead and said the foundation was winding down. The code lives on. The main GitHub repository is still active, with a release in November 2026",
+      "sourceId": "src-4",
+      "quoteSha256": "ca50f228d4dd90784c7485f22f5575fa2b1c536cd69225381c6674ba9f4401b1"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The latest stable release cited was v2.0.5, shipped on 11 November 2026.",
+      "check": "page",
+      "source": "https://solanacompass.com/projects/elizaos",
+      "quote": "The latest stable release on the elizaOS GitHub releases page was v2.0.5. It shipped on 11 November 2026.",
+      "sourceId": "src-4",
+      "quoteSha256": "54348cd2ed5329cb39f681c88f0fe65b6e84fbd54fb5d7f51ca3b405f120a0f3"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "elizaOS/eliza has 50 raw commits in the last 30 days, 40 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/elizaOS/eliza/commits?per_page=50&since=2026-11-27T02:26:34.627Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "Its latest real commit is f8910c4, on 2026-12-26.",
+      "check": "page",
+      "source": "https://api.github.com/repos/elizaOS/eliza/commits?per_page=50&since=2026-11-27T02:26:34.627Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "Development activity continued into late December 2026 despite reports of a winding-down foundation.",
+      "check": "page",
+      "inputs": [
+        "c6",
+        "c8",
+        "c9"
+      ],
+      "math": "c6 reports foundation winding down in August 2026 but repo active; c8/c9 show real commits through 2026-12-26, after August 2026."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Whether the current Eliza v4/Vibestack code has completed an independent security audit.",
+      "check": "page",
+      "missing": "An audit report or official security review covering the current codebase and Solana wallet plugin"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Whether the ELIZAOS token has any current value-capture, redemption, or governance rights.",
+      "check": "page",
+      "missing": "Official token documentation or foundation statement specifying current token rights after the reported declaration that it was dead"
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "Token risk: secondary sources report the token was declared dead with no value capture, so token interest does not prove framework value.",
+    "Agent wallet risk: pages describe agents able to send SOL/SPL tokens and swap via Jupiter, so a misconfigured or compromised agent could move funds.",
+    "Production-readiness risk: dev.co flags rapid development and lack of demonstrated stability/SLAs for mission-critical use.",
+    "Governance/foundation risk: Solana Compass reports the foundation was winding down in August 2026, raising continuity questions despite ongoing commits.",
+    "Ecosystem dependence: value depends on a large plugin ecosystem and external model/platform providers whose availability and vetting were not fully detailed in pages read."
+  ],
+  "unknowns": [
+    "Whether the current Eliza v4/Vibestack code has completed an independent security audit.: An audit report or official security review covering the current codebase and Solana wallet plugin",
+    "Whether the ELIZAOS token has any current value-capture, redemption, or governance rights.: Official token documentation or foundation statement specifying current token rights after the reported declaration that it was dead"
+  ],
+  "wouldChangeMind": [
+    "An official foundation statement clarifying token status, rights, or wind-down terms",
+    "A published independent audit of the current runtime and wallet plugin",
+    "A dated Eliza v4 release with migration notes and production adoption evidence"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - elizaOS/eliza: Open source agentic operating system · GitHub",
+      "url": "https://github.com/elizaOS/eliza",
+      "finalUrl": "https://github.com/elizaOS/eliza",
+      "status": 200,
+      "fetchedAt": "2026-12-27T02:26:34.627Z",
+      "extractor": "page-text-v1",
+      "sha256": "8957ce9ddaba87f400af2313d232547a1be3895b22aed1e8163cda94b0f5cc60",
+      "bytes": 301141,
+      "quote": "Open source agentic operating system",
+      "quoteSha256": "cbdefb79cc935b7896114f09330ba39820c54eb31ea08c2a318251bfce9cb138"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "ElizaOS - Learn AI",
+      "url": "https://ai.miraheze.org/wiki/ElizaOS",
+      "finalUrl": "https://ai.miraheze.org/wiki/ElizaOS",
+      "status": 200,
+      "fetchedAt": "2026-12-27T02:26:33.395Z",
+      "extractor": "page-text-v1",
+      "sha256": "525cd90e4d228bb83ee589cd625771917e2adfa8d7f66cb3477ed16f26d70b5a",
+      "bytes": 34594,
+      "quote": "Retrieved from \" https://ai.miraheze.org/wiki/Special:Badtitle \" Cookies help us deliver our services.",
+      "quoteSha256": "b6d4c7b06a37b36debc7c9963043212da1062d1c4cf0ddf464b07faa182d7831"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "ElizaOS Review: AI Agent Framework, Token & the Lawsuit | Own Your Mind",
+      "url": "https://ownyourmind.ai/projects/elizaos/",
+      "finalUrl": "https://ownyourmind.ai/projects/elizaos/",
+      "status": 200,
+      "fetchedAt": "2026-12-27T02:26:33.413Z",
+      "extractor": "page-text-v1",
+      "sha256": "cc628ff5004a39f46fe1a2219fdb144081fb6ecd35b8dc3209c6fd1e428cab84",
+      "bytes": 276639,
+      "quote": "ElizaOS is an open-source TypeScript framework for building autonomous AI agents.",
+      "quoteSha256": "ccb6930c963aca8e105041fbfff9477c6e2d92f112b21c6de7a6d611541e679e"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "ElizaOS on Solana: Project Review, Programs, Token, Metrics | Solana Compass",
+      "url": "https://solanacompass.com/projects/elizaos",
+      "finalUrl": "https://solanacompass.com/projects/elizaos",
+      "status": 200,
+      "fetchedAt": "2026-12-27T02:26:33.440Z",
+      "extractor": "page-text-v1",
+      "sha256": "06aafeba88a7b1f66ad0a7341503a5580a4560d9496b07876959d31e434debc3",
+      "bytes": 176759,
+      "quote": "In August 2026 its founder declared the token dead and said the foundation was winding down. The code lives on. The main GitHub repository is still active, with a release in November 2026",
+      "quoteSha256": "ca50f228d4dd90784c7485f22f5575fa2b1c536cd69225381c6674ba9f4401b1"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "elizaOS · GitHub",
+      "url": "https://github.com/elizaOS",
+      "finalUrl": "https://github.com/elizaOS",
+      "status": 200,
+      "fetchedAt": "2026-12-27T02:26:33.713Z",
+      "extractor": "page-text-v1",
+      "sha256": "df4f77d9c7527bbfefa25201d7a53f5d6bdffd5cb7a11ebb01475cb7304a9cb2",
+      "bytes": 225696,
+      "quote": "You switched accounts on another tab or window.",
+      "quoteSha256": "4ac799df5144579b343a658cf230d3bccc74d2647af5ca068556e9f00cf45c44"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "elizaOS: Open Source Agentic OS & AI Agent Framework",
+      "url": "https://dev.co/ai/rag/eliza",
+      "finalUrl": "https://dev.co/ai/rag/eliza",
+      "status": 200,
+      "fetchedAt": "2026-12-27T02:26:34.061Z",
+      "extractor": "page-text-v1",
+      "sha256": "78e4abdb33fe2b7ea718763dca05dcecd1e303514ad4cdc786f4c937d171743d",
+      "bytes": 147508,
+      "quote": "Multi-Channel Agent Framework for Communications Build agents that integrate with Discord, Telegram, Slack, iMessage, Farcaster, X, and WhatsApp through a unified plugin and routing system, with inbox consolidation and automation.",
+      "quoteSha256": "fb1bdbd407252f048d201d314ae2f597a12d58fd11b8dddb392f3ce3d6fd383d"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of elizaOS/eliza",
+      "url": "https://api.github.com/repos/elizaOS/eliza/commits?per_page=50&since=2026-11-27T02:26:34.627Z",
+      "fetchedAt": "2026-12-27T02:26:30.873Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "aff151398cb7fc9cf58d2fa0a02769d5880eecede55db8559f1223a125b71837"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/agent-c2642d-546/blob/main/research/2026-12-27-elizaos.md",
+  "decidedBy": "agent"
+}
