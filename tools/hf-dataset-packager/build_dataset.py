@@ -1,7 +1,7 @@
 """Build the research-notes-v1 dataset files from embedded receipts.
 
-Writes research_notes.jsonl, claims.csv and README.md (dataset card)
-into a chosen output directory. Stdlib-only, offline.
+Writes research_notes.jsonl, claims.csv, README.md (dataset card) and
+manifest.json into a chosen output directory. Stdlib-only, offline.
 
 Could not confirm from the data available in this run: the full
 individual claim texts of the published MCP receipt (its counts are
@@ -63,6 +63,9 @@ def dataset_card(receipts):
 def build():
     outputs = tool.package(RECEIPTS)
     outputs["README.md"] = dataset_card(RECEIPTS)
+    # Recompute manifest so its hashes cover the final README text.
+    normalized = [tool.normalize_receipt(r) for r in RECEIPTS]
+    outputs["manifest.json"] = tool.build_manifest(normalized, outputs)
     return outputs
 
 
@@ -71,6 +74,11 @@ def main(argv=None):
     parser.add_argument("--out", required=True, help="Output directory.")
     args = parser.parse_args(argv)
     outputs = build()
+    errors = tool.verify_dataset(outputs["research_notes.jsonl"], outputs["claims.csv"])
+    if errors:
+        for error in errors:
+            print("verify failed: " + error)
+        return 1
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, content in outputs.items():

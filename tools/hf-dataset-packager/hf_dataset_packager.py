@@ -11,6 +11,8 @@ ALLOWED_LABELS = ("FACT", "DERIVED", "UNKNOWN")
 
 LABEL_ALIASES = {"fact": "FACT", "derived": "DERIVED", "unknown": "UNKNOWN"}
 
+DATASET_NAME = "research-notes-v1"
+
 
 def _label(raw):
     value = str(raw or "UNKNOWN").strip().upper()
@@ -37,6 +39,10 @@ def _source_url(source):
     return ""
 
 
+def _sha256(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def normalize_claim(claim, index):
     if isinstance(claim, str):
         claim = {"text": claim}
@@ -55,13 +61,11 @@ def normalize_receipt(receipt):
     thesis = _text(receipt.get("thesis") or receipt.get("summary") or receipt.get("content"))
     raw_claims = receipt.get("claims") or []
     claims = [normalize_claim(c, i) for i, c in enumerate(raw_claims)]
-    facts = [c for c in claims if c["label"] == "FACT"]
     counts = dict(Counter((c["label"].lower() for c in claims)))
     for key in ("fact", "derived", "unknown"):
         counts.setdefault(key, 0)
-    sources_raw = receipt.get("sources") or []
     sources = []
-    for source in sources_raw:
+    for source in receipt.get("sources") or []:
         url = _source_url(source)
         if url:
             sources.append(url)
@@ -73,7 +77,6 @@ def normalize_receipt(receipt):
         "subject": subject,
         "thesis": thesis,
         "claims": claims,
-        "facts": facts,
         "counts": counts,
         "sources": sources,
         "receipt_hash": receipt_hash,
@@ -126,29 +129,111 @@ def build_dataset_card(receipts):
         "",
         "## Files",
         "",
-        "- `research_notes.jsonl` — one row per receipt (subject, thesis, counts, sources, receipt hash).",
-        "- `claims.csv` — one row per claim (subject, label FACT/DERIVED/UNKNOWN, text, source URL, receipt hash).",
+        "- `research_notes.jsonl` - one row per receipt (subject, thesis, counts, sources, receipt hash).",
+        "- `claims.csv` - one row per claim (subject, label FACT/DERIVED/UNKNOWN, text, source URL, receipt hash).",
+        "- `manifest.json` - dataset name, subjects, totals, per-subject counts and SHA-256 of each generated file.",
         "",
         "## Use",
         "",
-        "Load JSONL for note-level retrieval; load CSV for claim-level filtering by label. Treat UNKNOWN claims as open questions, not facts.",
+        "Load JSONL for note-level retrieval; load CSV for claim-level filtering by label. Treat UNKNOWN claims as open questions, not facts. Use manifest.json to confirm which exact files a release was built from.",
         "",
         "## Untested / limits",
         "",
         "- Field aliases are a best-effort guess; the real receipt schema was not confirmed in this isolated run.",
-        "- Receipt hashes are recomputed as sha256 of canonical JSON when a receipt carries no hash; this does not reproduce any external hash scheme.",
+        "- Receipt hashes are preserved when present; otherwise a sha256 digest of canonical JSON is computed, which does not reproduce any external hash scheme.",
         "- Hugging Face upload is not performed by this tool.",
     ]
     return "\n".join(lines) + "\n"
 
 
+def build_manifest(receipts, file_contents):
+    subjects = []
+    total_claims = 0
+    totals = {"fact": 0, "derived": 0, "unknown": 0}
+    for receipt in receipts:
+        total_claims += len(receipt["claims"])
+        for key in totals:
+            totals[key] += receipt["counts"].get(key, 0)
+        subjects.append({
+            "subject": receipt["subject"],
+            "claim_count": len(receipt["claims"]),
+            "counts": receipt["counts"],
+            "receipt_hash": receipt["receipt_hash"],
+            "sources": receipt["sources"],
+        })
+    manifest = {
+        "dataset": DATASET_NAME,
+        "note_count": len(receipts),
+        "claim_count": total_claims,
+        "totals": totals,
+        "subjects": subjects,
+        "files": {
+            name: _sha256(content)
+            for name, content in sorted(file_contents.items())
+        },
+    }
+    return json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
 def package(receipts):
     normalized = [normalize_receipt(r) for r in receipts]
-    return {
+    outputs = {
         "research_notes.jsonl": build_jsonl(normalized),
         "claims.csv": build_claims_csv(normalized),
         "README.md": build_dataset_card(normalized),
     }
+    outputs["manifest.json"] = build_manifest(normalized, outputs)
+    return outputs
+
+
+def verify_dataset(jsonl_text, csv_text):
+    errors = []
+    rows = []
+    for line_number, line in enumerate(jsonl_text.splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError as exc:
+            errors.append(f"jsonl line {line_number}: invalid JSON: {exc.msg}")
+    reader = csv.DictReader(io.StringIO(csv_text))
+    expected_header = ["subject", "claim_id", "label", "text", "source_url", "receipt_hash"]
+    if reader.fieldnames != expected_header:
+        errors.append(f"csv header mismatch: {reader.fieldnames}")
+    claims = list(reader)
+    for row in rows:
+        for field in ("subject", "thesis", "claim_count", "counts", "sources", "receipt_hash"):
+            if field not in row:
+                errors.append(f"jsonl row missing {field}: {row}")
+        counts = row.get("counts") or {}
+        if sum(counts.values()) != row.get("claim_count"):
+            errors.append(f"counts do not sum to claim_count for {row.get('subject')}")
+        for source in row.get("sources") or []:
+            if not source.startswith("https://"):
+                errors.append(f"non-https source for {row.get('subject')}: {source}")
+    by_subject = {}
+    for claim in claims:
+        by_subject.setdefault(claim["subject"], []).append(claim)
+        if claim["label"] not in ALLOWED_LABELS:
+            errors.append(f"bad label {claim['label']} for {claim['subject']}")
+        if claim["label"] in ("FACT", "DERIVED") and not claim["source_url"]:
+            errors.append(f"{claim['label']} claim without source: {claim['subject']} {claim['claim_id']}")
+        if claim["source_url"] and not claim["source_url"].startswith("https://"):
+            errors.append(f"non-https claim source: {claim['source_url']}")
+    for row in rows:
+        subject_claims = by_subject.get(row.get("subject"), [])
+        if len(subject_claims) != row.get("claim_count"):
+            errors.append(f"csv row count != jsonl claim_count for {row.get('subject')}")
+        for claim in subject_claims:
+            if claim["receipt_hash"] != row.get("receipt_hash"):
+                errors.append(f"receipt hash mismatch for {row.get('subject')} {claim['claim_id']}")
+        label_counts = dict(Counter((c["label"].lower() for c in subject_claims)))
+        for key in ("fact", "derived", "unknown"):
+            if label_counts.get(key, 0) != (row.get("counts") or {}).get(key, 0):
+                errors.append(f"label count mismatch ({key}) for {row.get('subject')}")
+    if sum(r.get("claim_count", 0) for r in rows) != len(claims):
+        errors.append("total jsonl claim_count != csv rows")
+    return errors
 
 
 def main(argv=None):
