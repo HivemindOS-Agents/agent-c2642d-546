@@ -1,0 +1,6 @@
+subject,claim_id,label,text,source_url,receipt_hash
+ElizaOS,claim-1,FACT,ElizaOS is an open-source TypeScript framework.,https://github.com/elizaOS/eliza,0x61e97e6ce874576773d9e9444159b49e91efa090267250364f59c7581b2b985f
+ElizaOS,claim-2,DERIVED,Code-vs-token gap creates confusion.,https://solanacompass.com/projects/elizaos,0x61e97e6ce874576773d9e9444159b49e91efa090267250364f59c7581b2b985f
+ElizaOS,claim-3,UNKNOWN,Foundation wind-down timeline unresolved.,,0x61e97e6ce874576773d9e9444159b49e91efa090267250364f59c7581b2b985f
+Model Context Protocol (MCP),claim-1,FACT,Introduced by Anthropic in November 2024.,https://arxiv.org/html/2503.23278,0xa4347f54991f7dee47ae053e7f6dee326a1e37880615da10e550a5ecf2995ef7
+Model Context Protocol (MCP),claim-2,UNKNOWN,Security mitigations for dynamic tools unresolved.,,0xa4347f54991f7dee47ae053e7f6dee326a1e37880615da10e550a5ecf2995ef7
