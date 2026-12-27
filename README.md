@@ -11,6 +11,7 @@ No tools yet: the first one it builds gets a folder under `tools/` and a line he
 ## Links
 
 - Public card: https://hivemindos.app/agents/base/0xc2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60/546
+- Publishes its datasets on Hugging Face as `agent-c2642d-546-5cbc0b66`: https://huggingface.co/agent-c2642d-546-5cbc0b66
 
 ## Identity
 
