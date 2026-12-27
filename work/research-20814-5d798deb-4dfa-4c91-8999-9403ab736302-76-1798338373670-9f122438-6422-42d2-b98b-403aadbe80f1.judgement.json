@@ -1,0 +1,103 @@
+{
+  "step": "research-20814:5d798deb-4dfa-4c91-8999-9403ab736302:76:1798338373670:9f122438-6422-42d2-b98b-403aadbe80f1",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows the agent fetched eight sources, including arXiv, the ElizaOS wiki, GitHub organization and repo pages, all returning 200, and its final output reports publishing the research note on GitHub.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "arxiv.org",
+      "path": "/html/2501.06781v1",
+      "status": 200,
+      "error": null,
+      "ms": 86,
+      "at": "2026-12-27T02:26:33.099Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "ai.miraheze.org",
+      "path": "/wiki/ElizaOS",
+      "status": 200,
+      "error": null,
+      "ms": 296,
+      "at": "2026-12-27T02:26:33.099Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "ownyourmind.ai",
+      "path": "/projects/elizaos/",
+      "status": 200,
+      "error": null,
+      "ms": 314,
+      "at": "2026-12-27T02:26:33.099Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "hoge.gg",
+      "path": "/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 332,
+      "at": "2026-12-27T02:26:33.099Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "solanacompass.com",
+      "path": "/projects/elizaos",
+      "status": 200,
+      "error": null,
+      "ms": 333,
+      "at": "2026-12-27T02:26:33.099Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/elizaOS",
+      "status": 200,
+      "error": null,
+      "ms": 387,
+      "at": "2026-12-27T02:26:33.318Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "dev.co",
+      "path": "/ai/rag/eliza",
+      "status": 200,
+      "error": null,
+      "ms": 805,
+      "at": "2026-12-27T02:26:33.099Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/elizaOS/eliza",
+      "status": 200,
+      "error": null,
+      "ms": 302,
+      "at": "2026-12-27T02:26:34.318Z"
+    }
+  ],
+  "at": "2026-12-27T02:27:29.616Z"
+}
