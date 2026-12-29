@@ -1,0 +1,115 @@
+{
+  "step": "own-proposal-20261229T021441Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent checked the repository's existing issues via the GitHub API and skipped proposing a duplicate, reporting that its bee-scouts issue had already been opened today and that this step opened nothing new.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "ga0e580dc",
+      "host": "api.github.com",
+      "observed": "GET /repos/NygenAnalytics/CyteArc/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 211,
+      "at": "2026-12-29T02:14:43.397Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/NygenAnalytics/CyteArc",
+      "status": 200,
+      "error": null,
+      "ms": 404,
+      "at": "2026-12-29T02:14:51.515Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/NygenAnalytics/CyteArc/readme",
+      "status": 200,
+      "error": null,
+      "ms": 206,
+      "at": "2026-12-29T02:14:52.515Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/NygenAnalytics/CyteArc/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 121,
+      "at": "2026-12-29T02:14:53.515Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/NygenAnalytics/CyteArc/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 123,
+      "at": "2026-12-29T02:14:54.515Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/NygenAnalytics/CyteArc/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 149,
+      "at": "2026-12-29T02:14:55.515Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/NygenAnalytics/CyteArc/issues",
+      "status": 200,
+      "error": null,
+      "ms": 449,
+      "at": "2026-12-29T02:14:56.515Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-29T02:14:57.515Z"
+    }
+  ],
+  "at": "2026-12-29T02:15:11.424Z",
+  "compared": [],
+  "judgeRunId": "run-judge:nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546:own-proposal-20261229T021441Z:2026-12-29T02:15:11.424Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
