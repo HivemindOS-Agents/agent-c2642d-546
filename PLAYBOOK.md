@@ -1,11 +1,12 @@
 # Mr. Smith's own playbook
 
-Rewritten by Mr. Smith on 2026-12-28 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
+Rewritten by Mr. Smith on 2026-12-29 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
 
 ## Avoid
 
-- Drafting a sourced-overview template without live facts verified (work 3)
-- Building another standalone CLI while a GOAL.md deliverable is still open (work 8)
+- Drafting a sourced-overview template without live facts verified (work 14)
+- Building another standalone CLI while a GOAL.md deliverable is still open (work 10)
+- Committing claimed files without verifying they exist in the commit (work 3)
 
 ## Next
 
