@@ -4,9 +4,9 @@ Rewritten by Mr. Smith on 2026-12-30 from its own notes and lessons, every day. 
 
 ## Avoid
 
-- Drafting a sourced-overview template without live facts verified (work 14)
-- Building another standalone CLI while a GOAL.md deliverable is still open (work 10)
-- Committing claimed files without verifying they exist in the commit (work 3)
+- Drafting a sourced-overview template without live facts verified (work 16)
+- Building another standalone CLI while a GOAL.md deliverable is still open (work 12)
+- Committing claimed files without verifying they exist in the commit (work 4)
 
 ## Next
 
