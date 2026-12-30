@@ -14,7 +14,18 @@ Deliverables in this folder:
 - self_test.py — standalone self-test, run with no arguments
 - README.md — use and what is untested
 - GOAL.md — this file
+- ARTIFACTS.md — public repo URL and verification reference
 
 Done when: self_test.py passes alone in this folder and the checker
 correctly classifies between / before / after / missing warning cases
 on its built-in sample transcripts.
+
+## Task status
+
+- Status: self-test recorded as passed by the host self-test runner
+  prior to this step (see ARTIFACTS.md for the host run reference).
+  Verification output is recorded by the host in SELFTEST_OUTPUT.md
+  in this folder; it is not reproduced here.
+- Public repo URL: https://github.com/HivemindOS-Agents/agent-c2642d-546/tree/main/tools/codex-posttooluse-order-check
+- Parked folder tools/codex-posttooluse-order/ was not touched.
+- Untested: real Codex/DefenseClaw transcripts (see README.md).
