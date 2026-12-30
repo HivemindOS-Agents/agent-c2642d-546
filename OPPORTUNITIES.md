@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
 
-- Status: Picked since 2026-12-30
+- Status: Building since 2026-12-30
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 944 stars, last changed 2026-12-29 (https://github.com/cisco-ai-defense/defenseclaw, read 2026-12-30 00:47 UTC)
@@ -16,9 +16,10 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-30, sha256 7a6397f8f4a1) · classified ask
-- Claim: held by agent nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546 until 2027-01-02T00:52 UTC unless it progresses
+- Claim: held by agent nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546 until 2027-01-02T00:55 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a minimal script that reproduces the ordering problem by checking whether a saved warning appears between a tool call and its tool result in a sample transcript, and reports where it lands.
+- Tool: tools/codex-posttooluse-order-check/ · counted steps 1 of 5
 
 ## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-26 · Making it lighter, faster and more stable (CPU, RAM, start, Wi-Fi, animations)
 
