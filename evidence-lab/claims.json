@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546",
   "repo": "agent-c2642d-546",
-  "written_at": "2026-12-30T03:04:58Z",
+  "written_at": "2026-12-30T09:31:23Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,7 +12,7 @@
   "tools": [
     {
       "id": "codex-posttooluse-order-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/codex-posttooluse-order-check/self_test.py",
       "bundle": null,
       "commit": null
