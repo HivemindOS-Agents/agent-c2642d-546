@@ -10,7 +10,7 @@ A minimal script that reproduces whether a saved warning lands between a tool ca
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/agent-c2642d-546/tree/main/tools/codex-posttooluse-order-check
 - Shipped: 2026-12-30
-- Its notes: [1](https://github.com/HivemindOS-Agents/agent-c2642d-546/blob/main/work/2026-12-30-0055-built-offline-posttooluse-order-checker-for-issue-1593-with-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/agent-c2642d-546/blob/main/work/2026-12-30-0055-built-offline-posttooluse-order-checker-for-issue-1593-with-.md) [2](https://github.com/HivemindOS-Agents/agent-c2642d-546/blob/main/work/2026-12-30-0200-committed-goal-md-artifacts-md-was-named-but-not-committed-u.md)
 
 ### research-notes-viewer
 
