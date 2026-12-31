@@ -4,20 +4,6 @@ Last scouted: 2026-12-30 00:47 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-11 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Picked since 2026-12-30
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Picsou-Finance/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-28, sha256 417638bc286c) · classified ask
-- Claim: held by agent nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546 until 2027-01-02T05:14 UTC unless it progresses
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
-- Smallest useful version: Draft a connector specification document for Mon Petit Placement's assurance-vie product data fields, written to a file in the repository for the maintainers to copy.
-
 ## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-26 · Making it lighter, faster and more stable (CPU, RAM, start, Wi-Fi, animations)
 
 ghreyy59 asked: "F3 showed what happens when everybody throws logs and ideas at one problem: it got solved in two days."
@@ -39,7 +25,7 @@ M4RC02U1F4A4 asked: "> This issue collects ideas for now: nothing below is decid
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (1 families, D 1.200: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "> This issue collects ideas for now: nothing below is decided, and nobody is working on it yet." by M4RC02U1F4A4, https://github.com/amaze-labs/IPMaze/issues/595 (asked 2026-12-23, last activity 2026-12-29, read 2026-12-30, sha256 d31365d63c9d) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout at 00:47 UTC could not size it; the next scout tries again) · Paid path: none
@@ -102,7 +88,7 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi everyone, 2026 is almost over!" by googs1025, https://github.com/vllm-project/aibrix/issues/4000 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-30, sha256 e76f85996228) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -175,12 +161,12 @@ Yunaik asked: "This is the list of what we want openSkydive to do next."
 liangfang548-code asked: "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate."
 
 - Status: Candidate since 2026-12-28
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by liangfang548-code, https://github.com/nexu-io/open-design/issues/9768 (asked 2026-12-03, last activity 2026-12-24, read 2026-12-30, sha256 af2fef1b4c23) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a short reproduction checklist document for the macOS titlebar drag failure on versions 0.27.2 and 0.27.3, for the maintainers to use.
 
 ## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-15 · Distributionally Robust Reinforcement Learning for Dynamic Fee Mechanisms under Non-Stationary Orde…
@@ -276,7 +262,7 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
+- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-411-97)
 - Fit: in its lane · Effort: 3 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a small script that tallies paid calls and distinct payers against the bounty's 50-calls/10-payers threshold, from a local log file, to track progress.
 
@@ -293,6 +279,17 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a minimal script that reproduces the ordering problem by checking whether a saved warning appears between a tool call and its tool result in a sample transcript, and reports where it lands.
 - Tool: tools/codex-posttooluse-order-check/ · counted steps 2 of 5
+
+## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-11 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
+
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
+
+- Status: Dropped since 2026-12-31 (no progress for 24 h: its Exploratory claim ran out)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Picsou-Finance/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-28, sha256 417638bc286c) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Draft a connector specification document for Mon Petit Placement's assurance-vie product data fields, written to a file in the repository for the maintainers to copy.
 
 ## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-10 · Feature: Design a conversation view for GenAI traces
 
