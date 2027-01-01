@@ -239,18 +239,6 @@ irfndi asked: "## Summary Bring two proven capabilities from our low-cap early-t
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Smallest useful version: A standalone paper-trading module in its own repo that scores early tokens against a configurable set of gates from public pool data and logs pass/fail.
 
-## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-19 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
-
-s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
-
-- Status: Candidate since 2026-12-28
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its steps are not estimated yet
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-30, sha256 40a3495c4406) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 01:14 UTC could not size it; the next scout tries again) · Paid path: none
-
 ## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-21 · Roadmap: -stunts/plumbing
 
 flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones."
@@ -314,6 +302,16 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
 - Smallest useful version: Write a minimal script that reproduces the ordering problem by checking whether a saved warning appears between a tool call and its tool result in a sample transcript, and reports where it lands.
 - Tool: tools/codex-posttooluse-order-check/ · counted steps 2 of 5
 
+## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-19 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
+
+s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
+
+- Status: Passed on since 2027-01-01 (served by opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-3571-21: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-30, sha256 40a3495c4406) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout at 01:14 UTC could not size it; the next scout tries again) · Paid path: none
+
 ## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-29 · Feature: Make the docs readable by AI agents (llms.txt, Markdown copies, current-version signals)
 
 jkowall asked: "@yurishkuro, I'd like your OK on this plan before I open PRs."
@@ -363,14 +361,4 @@ Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on r
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
   - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2027-01-01, sha256 a4e4ddb38024) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 02:35 UTC could not size it; the next scout tries again) · Paid path: none
-
-## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-20 · bug: Playground Run All keeps showing “Executing all 2 windows” after slow streams finish
-
-fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows"
-
-- Status: Passed on since 2026-12-28 (served by opp-1071-433: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-21, read 2027-01-01, sha256 007fbaf68a2b) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout at 02:35 UTC could not size it; the next scout tries again) · Paid path: none
