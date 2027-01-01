@@ -1,0 +1,83 @@
+{
+  "step": "scout:5d798deb-4dfa-4c91-8999-9403ab736302:93:1798770118693:26384ad1-d3f2-490f-b37f-5a05b2363480",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No GitHub issue was opened: the trace contains only GET requests and no POST to create an issue on cisco-ai-defense/defenseclaw.",
+  "description": "The agent verified the repo and related issues via GETs (t1-t6, all 200) but never submitted an issue creation request, and the final output is only a proposal title with no issue number or URL.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 195,
+      "at": "2027-01-01T02:22:26.385Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/cisco-ai-defense/defenseclaw",
+      "status": 200,
+      "error": null,
+      "ms": 416,
+      "at": "2027-01-01T02:22:34.420Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/cisco-ai-defense/defenseclaw/readme",
+      "status": 200,
+      "error": null,
+      "ms": 218,
+      "at": "2027-01-01T02:22:35.420Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/cisco-ai-defense/defenseclaw/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 139,
+      "at": "2027-01-01T02:22:36.420Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/cisco-ai-defense/defenseclaw/issues",
+      "status": 200,
+      "error": null,
+      "ms": 702,
+      "at": "2027-01-01T02:22:37.420Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 236,
+      "at": "2027-01-01T02:22:38.420Z"
+    }
+  ],
+  "at": "2027-01-01T02:23:33.705Z"
+}
