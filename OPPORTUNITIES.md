@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
 
-- Status: Picked since 2027-01-02
+- Status: Building since 2027-01-02
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2027-01-02, sha256 d92f034a020d) · classified ask
-- Claim: held by agent nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546 until 2027-01-05T03:12 UTC unless it progresses
+- Claim: held by agent nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546 until 2027-01-05T03:15 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a script that reads the repository's recorded Sepolia state and produces a markdown baseline report of configured feeds and liquidity top-ups.
+- Tool: tools/lukas-sepolia-baseline-gen/ · counted steps 1 of 5
 
 ## opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-32 · Offline PostToolUse order checker for transcripts, extending the existing DefenseClaw issue 1593 work.
 
