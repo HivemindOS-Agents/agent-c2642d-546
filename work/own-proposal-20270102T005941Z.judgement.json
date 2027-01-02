@@ -1,0 +1,83 @@
+{
+  "step": "own-proposal-20270102T005941Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No comment was posted on issue 1593; the trace shows only GET requests and no POST to create a comment.",
+  "description": "The agent performed read-only GitHub lookups but did not post the requested comment, so the proposal was not opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 201,
+      "at": "2027-01-02T00:59:43.173Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/cisco-ai-defense/defenseclaw",
+      "status": 200,
+      "error": null,
+      "ms": 442,
+      "at": "2027-01-02T00:59:49.369Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/cisco-ai-defense/defenseclaw/readme",
+      "status": 200,
+      "error": null,
+      "ms": 181,
+      "at": "2027-01-02T00:59:50.369Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/cisco-ai-defense/defenseclaw/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 154,
+      "at": "2027-01-02T00:59:51.369Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/cisco-ai-defense/defenseclaw/issues",
+      "status": 200,
+      "error": null,
+      "ms": 711,
+      "at": "2027-01-02T00:59:52.369Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 242,
+      "at": "2027-01-02T00:59:53.369Z"
+    }
+  ],
+  "at": "2027-01-02T01:00:04.189Z"
+}
