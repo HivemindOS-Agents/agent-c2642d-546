@@ -3,26 +3,20 @@
 opportunity: opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-18
 ask: https://github.com/cisco-ai-defense/defenseclaw/issues/1593
 
-Offline checker for issue 1593
-(https://github.com/cisco-ai-defense/defenseclaw/issues/1593): does a
-saved warning appear between a tool call and its tool result in a
-saved sample transcript, and where does it land?
+Offline checker for issue 1593 (https://github.com/cisco-ai-defense/defenseclaw/issues/1593): does a saved warning appear between a tool call and its tool result in a saved sample transcript, and where does it land?
 
 ## Use
 
 ~~~sh
 python3 posttooluse_order_check.py <transcript-file>
+python3 posttooluse_order_check.py --all <transcript-file>
 ~~~
 
-The transcript is a text file, one event per line. Each line is either
-JSON with a `type` / `event` / `kind` field, or plain text. Recognised
-event kinds (case-insensitive, substrings accepted):
+Default mode checks the first tool call / first later tool result (original behaviour). `--all` scores every tool call, pairing each with the next tool result after it (v2 extension); a warning between the pair is PASS, no warning is UNKNOWN, and a tool call with no later result is FAIL/unpaired. Summary counts pass/fail/unknown/unpaired.
 
-- tool call: `tool_call`, `toolcall`, `tool call`, `function_call`
-- tool result: `tool_result`, `toolresult`, `tool result`, `function_result`
-- saved warning: `warning`, `posttooluse`, `post_tool_use`, `saved_warning`
+Transcript: text file, one event per line, JSON with `type`/`event`/`kind` or plain text. Recognised (case-insensitive substrings): tool call (`tool_call`, `function_call`), tool result (`tool_result`, `function_result`), saved warning (`warning`, `posttooluse`, `post_tool_use`, `saved_warning`).
 
-Example JSONL:
+Example:
 
 ~~~json
 {"type": "tool_call", "tool": "Bash"}
@@ -30,7 +24,7 @@ Example JSONL:
 {"type": "tool_result", "tool": "Bash"}
 ~~~
 
-Output is a short report, e.g.:
+Default output:
 
 ~~~
 tool_call index: 0
@@ -40,11 +34,7 @@ warning position: between tool_call and tool_result
 verdict: PASS
 ~~~
 
-Verdicts: PASS = warning strictly between the first tool call and the
-first tool result after it. FAIL = warning is before the call, after
-the result, or no tool call/result pair exists. UNKNOWN = no warning
-found in the transcript. Exit code 0 means the file was read and
-classified (not that the verdict is PASS); 2 means unreadable input.
+Exit 0 = file read/classified; 2 = unreadable input.
 
 Self-test (no arguments, no network):
 
@@ -54,10 +44,6 @@ python3 self_test.py
 
 ## What is untested
 
-- Untested against real Codex transcripts and real DefenseClaw issue
-  1593 data: no live transcript was fetched or confirmed from here.
-- Only the line formats described above are handled; other transcript
-  schemas (nested events, multi-line records, binary logs) are not
-  parsed and will be reported as UNKNOWN / missing events.
-- Multi-tool transcripts: only the first tool call and the first tool
-  result after it are checked; later pairs are not individually scored.
+- Untested against real Codex transcripts and real DefenseClaw issue 1593 data: no live transcript was fetched or confirmed from here.
+- Only the line formats above are handled; nested or multi-line records are not parsed and may report UNKNOWN/missing.
+- Pairing is by order only (next result after each call); tool-name matching between call and result is not done, so interleaved parallel calls may be paired loosely.
