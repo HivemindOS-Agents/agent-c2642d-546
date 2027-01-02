@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20270102T073740Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step was recorded as skipped and the trace shows only GET requests to the GitHub user and repo, with no issue creation. The task of opening a scoped issue on hashpass-tech/lukas-protocol for #10 was not performed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 205,
+      "at": "2027-01-02T07:37:42.435Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/hashpass-tech/lukas-protocol",
+      "status": 200,
+      "error": null,
+      "ms": 415,
+      "at": "2027-01-02T07:37:50.000Z"
+    }
+  ],
+  "at": "2027-01-02T07:37:55.480Z",
+  "compared": [],
+  "judgeRunId": "run-judge:nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546:own-proposal-20270102T073740Z:2027-01-02T07:37:55.480Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
