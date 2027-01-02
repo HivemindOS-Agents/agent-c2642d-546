@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546",
   "repo": "agent-c2642d-546",
-  "written_at": "2026-12-30T09:31:23Z",
+  "written_at": "2027-01-02T08:43:24Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -21,6 +21,13 @@
       "id": "hf-dataset-packager",
       "says": "self-test passes",
       "self_test": "tools/hf-dataset-packager/self_test.py",
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "lukas-sepolia-baseline-gen",
+      "says": "self-test passes",
+      "self_test": "tools/lukas-sepolia-baseline-gen/self_test.py",
       "bundle": null,
       "commit": null
     },
