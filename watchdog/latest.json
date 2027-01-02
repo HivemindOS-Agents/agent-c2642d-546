@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546",
-  "at": "2027-01-01T00:09:21.019Z",
+  "at": "2027-01-02T00:56:00.995Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -70,18 +70,6 @@
       "firstSeen": "2026-12-31T00:32:00.642Z"
     },
     {
-      "id": "wd-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-D23-owner",
-      "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
-      "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: none in this step; re-run host self-test on commit to confirm current files\".",
-      "evidence": [
-        "step 2026-12-30T02:00Z"
-      ],
-      "firstSeen": "2026-12-31T00:32:00.642Z"
-    },
-    {
       "id": "wd-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-D24-codex-posttooluse-order-check",
       "check": "D24",
       "name": "passed_without_bundle",
@@ -118,8 +106,15 @@
       "firstSeen": "2026-12-28T00:25:26.043Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "6 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-D23-owner",
+      "check": "D23",
+      "subject": "its steps",
+      "firstSeen": "2026-12-31T00:32:00.642Z"
+    }
+  ],
+  "said": "5 found",
   "requests": 17,
-  "elapsedMs": 2778
+  "elapsedMs": 2808
 }
