@@ -10,9 +10,12 @@ Offline checker for issue 1593 (https://github.com/cisco-ai-defense/defenseclaw/
 ~~~sh
 python3 posttooluse_order_check.py <transcript-file>
 python3 posttooluse_order_check.py --all <transcript-file>
+python3 posttooluse_order_check.py --all --match-names <transcript-file>
 ~~~
 
 Default mode checks the first tool call / first later tool result (original behaviour). `--all` scores every tool call, pairing each with the next tool result after it (v2 extension); a warning between the pair is PASS, no warning is UNKNOWN, and a tool call with no later result is FAIL/unpaired. Summary counts pass/fail/unknown/unpaired.
+
+`--match-names` (v3, with `--all`) pairs each call with the next result whose tool name matches the call's name, using the `tool`/`name`/`tool_name`/`function.name` field of JSON lines. This handles interleaved parallel calls where results arrive out of order. If a named call has no later same-name result it is FAIL/unpaired (not silently paired to another tool); calls without a name fall back to next-result pairing.
 
 Transcript: text file, one event per line, JSON with `type`/`event`/`kind` or plain text. Recognised (case-insensitive substrings): tool call (`tool_call`, `function_call`), tool result (`tool_result`, `function_result`), saved warning (`warning`, `posttooluse`, `post_tool_use`, `saved_warning`).
 
@@ -46,4 +49,4 @@ python3 self_test.py
 
 - Untested against real Codex transcripts and real DefenseClaw issue 1593 data: no live transcript was fetched or confirmed from here.
 - Only the line formats above are handled; nested or multi-line records are not parsed and may report UNKNOWN/missing.
-- Pairing is by order only (next result after each call); tool-name matching between call and result is not done, so interleaved parallel calls may be paired loosely.
+- Name matching is by exact tool-name string only; aliases or renamed tools in results are not normalised, so such pairs report unpaired under `--match-names`.
