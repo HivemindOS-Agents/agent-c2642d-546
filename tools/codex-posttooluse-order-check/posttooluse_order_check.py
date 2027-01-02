@@ -2,8 +2,9 @@
 
 Offline, stdlib-only. Reads a saved transcript file (one event per line,
 JSON or plain text) and reports the position of warnings relative to
-tool call / tool result pairs. Version 2 also scores every pair with
-check_all_pairs(), not only the first.
+tool call / tool result pairs. Version 2 scores every pair with
+check_all_pairs(), not only the first. Version 3 adds optional
+tool-name-aware pairing via --match-names.
 """
 import argparse
 import json
@@ -27,6 +28,28 @@ def classify_text(text: str) -> Optional[str]:
     for key in WARNING_KEYS:
         if key in low:
             return "warning"
+    return None
+
+
+def extract_tool_name(line: str) -> Optional[str]:
+    stripped = line.strip()
+    if not stripped:
+        return None
+    try:
+        obj: Any = json.loads(stripped)
+    except ValueError:
+        return None
+    if not isinstance(obj, dict):
+        return None
+    for field in ("tool", "name", "tool_name", "function_name"):
+        value = obj.get(field)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    function = obj.get("function")
+    if isinstance(function, dict):
+        value = function.get("name")
+        if isinstance(value, str) and value.strip():
+            return value.strip()
     return None
 
 
@@ -58,7 +81,7 @@ def parse_transcript(text: str) -> List[Dict[str, Any]]:
     for index, line in enumerate(text.splitlines()):
         kind = classify_line(line)
         if kind is not None:
-            events.append({"index": index, "kind": kind, "line": line.strip()})
+            events.append({"index": index, "kind": kind, "line": line.strip(), "tool": extract_tool_name(line)})
     return events
 
 
@@ -101,7 +124,19 @@ def check_order(text: str) -> Dict[str, Any]:
     return {"events": events, "tool_call_index": call, "warning_index": warning, "tool_result_index": result, "warning_position": position, "verdict": verdict}
 
 
-def check_all_pairs(text: str) -> Dict[str, Any]:
+def _find_result(results, call, tool_name, match_names):
+    if match_names and tool_name:
+        for candidate in results:
+            if int(candidate["index"]) > call and candidate.get("tool") == tool_name:
+                return int(candidate["index"])
+        return None
+    for candidate in results:
+        if int(candidate["index"]) > call:
+            return int(candidate["index"])
+    return None
+
+
+def check_all_pairs(text: str, match_names: bool = False) -> Dict[str, Any]:
     events = parse_transcript(text)
     results = [e for e in events if e["kind"] == "tool_result"]
     pairs = []
@@ -109,11 +144,7 @@ def check_all_pairs(text: str) -> Dict[str, Any]:
         if event["kind"] != "tool_call":
             continue
         call = int(event["index"])
-        result = None
-        for candidate in results:
-            if int(candidate["index"]) > call:
-                result = int(candidate["index"])
-                break
+        result = _find_result(results, call, event.get("tool"), match_names)
         warnings = []
         if result is not None:
             warnings = [int(e["index"]) for e in _warnings_between(events, call, result)]
@@ -126,7 +157,7 @@ def check_all_pairs(text: str) -> Dict[str, Any]:
         else:
             verdict = "UNKNOWN"
             position = "missing"
-        pairs.append({"tool_call_index": call, "tool_result_index": result, "warning_indices": warnings, "warning_position": position, "verdict": verdict})
+        pairs.append({"tool_call_index": call, "tool_result_index": result, "warning_indices": warnings, "warning_position": position, "verdict": verdict, "tool": event.get("tool")})
     summary = summarize_pairs(pairs)
     return {"events": events, "pairs": pairs, "summary": summary}
 
@@ -143,7 +174,7 @@ def format_report(report: Dict[str, Any]) -> str:
 def format_all_report(report: Dict[str, Any]) -> str:
     lines = []
     for i, pair in enumerate(report["pairs"]):
-        lines.append("pair " + str(i) + ": tool_call=" + str(pair["tool_call_index"]) + " tool_result=" + str(pair["tool_result_index"]) + " warnings=" + str(pair["warning_indices"]) + " position=" + pair["warning_position"] + " verdict=" + pair["verdict"])
+        lines.append("pair " + str(i) + ": tool_call=" + str(pair["tool_call_index"]) + " tool_result=" + str(pair["tool_result_index"]) + " warnings=" + str(pair["warning_indices"]) + " position=" + pair["warning_position"] + " verdict=" + pair["verdict"] + " tool=" + str(pair.get("tool")))
     s = report["summary"]
     lines.append("pairs: " + str(s["pair_count"]) + " pass=" + str(s["pass"]) + " fail=" + str(s["fail"]) + " unknown=" + str(s["unknown"]) + " unpaired=" + str(s["unpaired"]))
     if not report["pairs"]:
@@ -155,6 +186,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Check warning position between tool call and tool result.")
     parser.add_argument("transcript", help="path to saved transcript file")
     parser.add_argument("--all", action="store_true", help="score every tool call/result pair")
+    parser.add_argument("--match-names", action="store_true", help="with --all, pair each call with the next result of the same tool name")
     args = parser.parse_args(argv)
     path = Path(args.transcript)
     if not path.is_file():
@@ -162,7 +194,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2
     text = path.read_text(encoding="utf-8", errors="replace")
     if args.all:
-        sys.stdout.write(format_all_report(check_all_pairs(text)))
+        sys.stdout.write(format_all_report(check_all_pairs(text, match_names=args.match_names)))
     else:
         sys.stdout.write(format_report(check_order(text)))
     return 0
