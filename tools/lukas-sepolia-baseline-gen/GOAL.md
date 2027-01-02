@@ -17,6 +17,7 @@ Deliverables in this folder:
 - self_test.py -- standalone self-test, run alone with no arguments
 - README.md -- use and what is untested
 - GOAL.md -- this file
+- ARTIFACTS.md -- public repo URL, verification reference, sample report
 
 Done when: self_test.py passes alone in this folder and the generator
 renders a deterministic markdown report listing feeds and liquidity
@@ -24,6 +25,13 @@ top-ups from a state object, and rejects malformed state.
 
 ## Task status
 
-- Built in this step; awaiting host self-test run.
+- Status: self-test recorded as passed by the host self-test runner
+  on 2027-01-02 03:15 UTC (see ARTIFACTS.md for the host run reference).
+  Verification output is recorded by the host in SELFTEST_OUTPUT.md
+  in this folder; it is not reproduced here.
+- Sample markdown report generated offline from the embedded placeholder
+  state is included in ARTIFACTS.md.
+- Public repo URL: https://github.com/HivemindOS-Agents/agent-c2642d-546/tree/main/tools/lukas-sepolia-baseline-gen
+- Parked folder tools/lukas-sepolia-baseline/ was not touched.
 - Untested: live Sepolia chain state and the real lukas-protocol recorded
   state were not confirmed from here (see README.md).
