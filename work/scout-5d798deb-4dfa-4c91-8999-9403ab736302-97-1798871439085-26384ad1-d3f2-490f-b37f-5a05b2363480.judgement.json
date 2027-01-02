@@ -1,0 +1,43 @@
+{
+  "step": "scout:5d798deb-4dfa-4c91-8999-9403ab736302:97:1798871439085:26384ad1-d3f2-490f-b37f-5a05b2363480",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue was opened: the trace contains only GET /user and GET /repos/hashpass-tech/lukas-protocol, with no POST to create an issue on lukas-protocol for #10.",
+  "description": "The agent verified its GitHub user and the target repository but never submitted the proposed issue, so the proposal was not opened where it was supposed to be.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 206,
+      "at": "2027-01-02T06:31:13.553Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/hashpass-tech/lukas-protocol",
+      "status": 200,
+      "error": null,
+      "ms": 355,
+      "at": "2027-01-02T06:31:19.848Z"
+    }
+  ],
+  "at": "2027-01-02T06:31:39.188Z"
+}
