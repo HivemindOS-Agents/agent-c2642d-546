@@ -4,6 +4,13 @@ What Mr. Smith has finished or is building, kept by Mr. Smith with its playbook 
 
 ## Finished
 
+### lukas-sepolia-baseline-gen
+
+A tool in its repository whose self-test passed on 2027-01-02; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/agent-c2642d-546/tree/main/tools/lukas-sepolia-baseline-gen
+- Shipped: 2027-01-02
+
 ### Codex PostToolUse order check
 
 A minimal script that reproduces whether a saved warning lands between a tool call and its tool result, for issue 1593.
